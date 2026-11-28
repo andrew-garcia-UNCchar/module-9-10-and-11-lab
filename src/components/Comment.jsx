@@ -1,7 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { Link } from "react-router";
 import CommentForm from "./CommentForm";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Comment({ postId }) {
+    const { user } = useContext(AuthContext);
     const [comments, setComments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -64,7 +67,15 @@ export default function Comment({ postId }) {
     return (
         <section className="comment">
             <h3>Comments</h3>
-            <CommentForm onAddComment={handleAddComment} /> 
+            
+            {user ? (
+                <CommentForm onAddComment={handleAddComment} />
+            ) : (
+                <p>
+                    <Link to="/login">Login</Link> to add a comment.
+                </p>
+            )}
+
             <h4>Existing Comments:</h4>
 
             {loading ? (

@@ -118,3 +118,109 @@ button {
         margin: 5px;
     }
 }
+
+.login-page {
+    background-color: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.login-page input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid gray;
+    box-sizing: border-box;
+}
+
+.login-page h1 {
+    color: royalblue;
+    margin-top: 0;
+}
+
+.welcome-section {
+    background-color: white;
+    text-align: center;
+    padding: 50px 25px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.welcome-section h1 {
+    color: royalblue;
+    font-size: 36px;
+    margin-top: 0;
+}
+
+.welcome-section p {
+    line-height: 1.5;
+}
+
+.home-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.home-buttons a {
+    background-color: orange;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+}
+
+.home-page h2 {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.home-features {
+    display: flex;
+    gap: 20px;
+}
+
+.home-features section {
+    flex: 1;
+    background-color: white;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.home-features h3 {
+    color: royalblue;
+}
+
+.home-features p {
+    line-height: 1.5;
+}
+
+.site-header button {
+    margin: 5px;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .home-features {
+        flex-direction: column;
+    }
+
+    .welcome-section {
+        padding: 30px 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .login-page {
+        margin: 15px auto;
+    }
+}

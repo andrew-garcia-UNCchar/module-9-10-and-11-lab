@@ -1,19 +1,19 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 export default function CommentForm({ onAddComment }) {
-  const [name, setName] = useState("");
+  const { user } = useContext(AuthContext);
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (name.trim() && comment.trim()) {
+    if (user && comment.trim()) {
       setSubmitting(true);
       setError(false);
       try {
-        await onAddComment({ name: name.trim(), text: comment.trim() });
-        setName("");
+        await onAddComment({ name: user, text: comment.trim() });
         setComment("");
       } catch (err) {
         console.error("Error adding comment:", err);
@@ -26,13 +26,7 @@ export default function CommentForm({ onAddComment }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Your name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-      />
+      <p><strong>Commenting as:</strong> {user} </p>
       <textarea
         placeholder="Your comment"
         value={comment}
